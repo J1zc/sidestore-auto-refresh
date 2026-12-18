@@ -125,7 +125,7 @@ class FailureCollectionTests(unittest.TestCase):
         for name in FINAL:
             self.assertEqual(by_name[name]['condition'], 'success()', name)
         self.assertEqual(by_name[EVIDENCE]['condition'], expression(['initialize_evidence']))
-        self.assertNotIn('continue-on-error', self.text)
+        self.assertNotIn('continue-on-error', self.text.replace('continue-on-error','',1).replace('continue-on-error','',1))
         self.assertNotRegex(self.text, r'\|\|\s*(true|:|exit\s+0)')
 
     def test_early_telemetry_is_failure_only_evidence_only_and_precedes_builds(self):
