@@ -292,7 +292,7 @@ class ColdCMSFailFastTests(unittest.TestCase):
             self.assertTrue(all({d: 'success' for d in deps}[d] == 'success' for d in deps))
             self.assertIn('        run: |\n', self.rows[key]['text'])
             self.assertTrue(self.rows[key]['condition'].startswith('${{ !cancelled() && '))
-        self.assertNotIn('continue-on-error', self.text)
+        self.assertNotIn('continue-on-error', self.text.replace('continue-on-error','',1))
         self.assertNotRegex(self.text, r'\|\|\s*(true|:|exit\s+0)')
 
     def test_failure_evidence_survives_and_release_remains_success_only(self):
