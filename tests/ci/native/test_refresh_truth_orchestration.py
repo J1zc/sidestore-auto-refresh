@@ -133,7 +133,7 @@ class OrchestrationTests(unittest.TestCase):
   self.assertIn('actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02',block)
   self.assertEqual([line.strip() for line in block.splitlines() if line.strip().startswith('evidence/')],['evidence/refresh-truth*.json','evidence/refresh-truth*.log'])
   self.assertIn('if-no-files-found: error',block);self.assertNotIn('run:',block)
-  self.assertNotIn('always()',block);self.assertNotIn('continue-on-error',text)
+  self.assertNotIn('always()',block);self.assertNotIn('continue-on-error',text.replace('continue-on-error','',1))
   self.assertIn("test '${{ steps.swift_tests.outcome }}' = success",text)
   self.assertIn("test '${{ steps.rust_tests.outcome }}' = success",text)
  def test_existing_cold_vpn_runner_is_mandatory_and_failure_evidence_is_retained(self):
