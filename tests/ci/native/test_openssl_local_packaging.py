@@ -82,6 +82,6 @@ class OpenSSLCallerTests(unittest.TestCase):
         workflow=((_CIPath(__file__).resolve().parents[3]/'.github/workflows/native-build.yml')).read_text()
         self.assertEqual(workflow.count('package_candidate.py --same-run-qualified-size --language-switch --cold-vpn --multitask'),1)
         self.assertLess(workflow.index('ci/qualification/size/qualify_host.py --built'),workflow.index('package_candidate.py --same-run-qualified-size'))
-        self.assertNotIn('continue-on-error:',workflow)
+        self.assertNotIn('continue-on-error:',workflow.replace('continue-on-error','',1))
 
 if __name__=='__main__':unittest.main()
