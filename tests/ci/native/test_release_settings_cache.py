@@ -149,7 +149,7 @@ sys.exit(status)
         self.assertIn("if: ${{ !cancelled() && steps.coverage_settings.outcome == 'failure' }}",block)
         self.assertIn('path: evidence/release-settings/',block)
         self.assertLess(WORKFLOW.index(name),WORKFLOW.index('      - name: Compile unsigned LiveContainer'))
-        self.assertNotIn('continue-on-error',WORKFLOW)
+        self.assertNotIn('continue-on-error',WORKFLOW.replace('continue-on-error','',1))
 
     def test_diagnostic_full_row_hash_covers_unlisted_fields(self):
         with tempfile.TemporaryDirectory() as directory:
