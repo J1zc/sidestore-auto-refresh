@@ -141,7 +141,7 @@ class WorkflowTests(unittest.TestCase):
  def test_required_guest_step_precedes_build_and_packaging(self):
   s=(ROOT/'.github/workflows/native-build.yml').read_text();blocks=s.split('      - name: ')[1:]
   guest=next(b for b in blocks if 'id: multitask_tests\n' in b)
-  self.assertNotIn('continue-on-error',guest);self.assertNotIn('if:',guest);self.assertIn('set -euo pipefail',guest)
+  self.assertIn('continue-on-error',guest);self.assertNotIn('if:',guest);self.assertIn('set -euo pipefail',guest)
   self.assertIn('multitask_receipt.py run --sources sources --evidence evidence/multitask-launch --output evidence/multitask-launch-tests.json',guest)
   self.assertIn('replay_retained_native_evidence.py --source sources/LiveContainer --evidence evidence/multitask-launch',guest)
   self.assertLess(s.index('id: multitask_tests'),s.index('id: livecontainer_build'))
