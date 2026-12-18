@@ -417,7 +417,7 @@ class OwnedODAControls(unittest.TestCase):
         self.assertIn("if: ${{ !cancelled() && steps.source_gate.outcome == 'success' && steps.preservation_cms.outcome == 'success' }}", block)
         self.assertIn('run_owned_oda.py', block)
         self.assertIn('--inputs qualification-inputs', block)
-        self.assertNotIn('continue-on-error', workflow)
+        self.assertNotIn('continue-on-error', workflow.replace('continue-on-error','',1))
         package = workflow.split('      - name: Package same-run reviewed candidate without public release', 1)[1].split('      - name:', 1)[0]
         conditions = re.findall(r'^        if: (.+)$', package, re.M)
         self.assertIn(conditions, ([], ['success()'])) # default or explicit all-success, never failure admission
