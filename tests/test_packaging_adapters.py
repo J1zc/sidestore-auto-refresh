@@ -46,7 +46,7 @@ class PackagingAdapterTests(unittest.TestCase):
                 self.assertFalse(receipt['source_shell_executed'])
 
     def current_fixture(self):
-        return (FIXTURES / '12e77fad-build_github.sh.txt').read_text()
+        return (FIXTURES / '433dd73-build_github.sh.txt').read_text()
 
     def test_current_owner_recipe_has_identical_adapted_behavior_and_valid_shell(self):
         source = self.current_fixture()
@@ -57,7 +57,7 @@ class PackagingAdapterTests(unittest.TestCase):
         self.assertNotIn('if [ -d .zsign_cache ]', adapted)
         self.assertIn('find Payload -type d -name "_CodeSignature" -prune -exec rm -r {} +', adapted)
         subprocess.run(['bash', '-n'], input=adapted, text=True, check=True)
-        receipt = rehearse_bytes(source.encode(), '12e77fad6517288de544e766fb0e84594c2a1912')
+        receipt = rehearse_bytes(source.encode(), '013d8f974067d563aceeb57b0d04194f144c0b42')
         self.assertEqual(receipt['source_sha256'], CURRENT_OWNER_PACKAGING_SHA256)
         self.assertEqual(receipt['rules'], patch_surface(CURRENT_OWNER_PACKAGING_RULES))
         self.assertEqual(receipt['adapted_sha256'], hashlib.sha256(adapted.encode()).hexdigest())

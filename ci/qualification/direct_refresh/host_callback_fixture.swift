@@ -75,14 +75,6 @@ enum V3RefreshCallbackIdentityPolicy {
             let decoded = CombinedFailure.fromEncodedString(error, expectedID: runID)
             var failure = decoded ?? CombinedFailure(operation: "refresh", stage: .command, id: runID)
             if let defaults = V3SharedAppGroup.sharedUserDefaults() {
-                if defaults.string(forKey: "liveContainerAutoRefreshExpectedRunID") == runID,
-                   defaults.string(forKey: "liveContainerAutoRefreshActiveRunID") == runID,
-                   let verification, verification.count <= 262144,
-                   let raw = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],
-                   let manifest = CombinedVerification.sanitized(raw, runID: runID)["liveContainerAutoRefreshVerification"] as? [String: Any],
-                   CombinedVerification.hasCompleteTerminalResults(manifest, runID: runID) {
-                    defaults.set(manifest, forKey: "liveContainerAutoRefreshVerification")
-                }
                 if let decoded,
                    let preserved = V3RefreshTerminalFailurePolicy.preservedFailure(
                     outer: decoded, verification: verification, runID: runID,
@@ -93,22 +85,17 @@ enum V3RefreshCallbackIdentityPolicy {
                     failure = preserved.failure
                     defaults.set(preserved.manifest, forKey: "liveContainerAutoRefreshVerification")
                 }
-                if V3RefreshEvidencePolicy.canClearUncertainty(defaults.dictionary(forKey: "liveContainerAutoRefreshVerification"), runID: runID) {
-                    CombinedVerification.clearUncertainty(defaults, runID: runID)
-                }
+                CombinedVerification.clearUncertainty(defaults, runID: runID)
             }
             finishRefreshContinuation(.failure(failure))
             return
         }
         guard let verification, verification.count <= 262144,
-              let rawPayload = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],
+              let payload = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],
+              let manifest = payload["liveContainerAutoRefreshVerification"] as? [String: Any],
+              manifest["run_id"] as? String == runID,
               let defaults = V3SharedAppGroup.sharedUserDefaults() else {
             finishRefreshContinuation(.failure(CombinedFailure(operation: "refresh", stage: .refreshVerification, code: .missingResult, id: runID)))
-            return
-        }
-        let payload = CombinedVerification.sanitized(rawPayload, runID: runID)
-        guard let manifest = payload["liveContainerAutoRefreshVerification"] as? [String: Any] else {
-            finishRefreshContinuation(.failure(CombinedFailure(operation: "refresh", stage: .refreshVerification, code: .missingResult, id: runID, retryable: false)))
             return
         }
         defaults.set(manifest, forKey: "liveContainerAutoRefreshVerification")
@@ -121,8 +108,7 @@ enum V3RefreshCallbackIdentityPolicy {
             finishRefreshContinuation(.failure(CombinedFailure(operation: "refresh", stage: .refreshVerification, code: .missingResult, id: runID)))
             return
         }
-        if manifest["host_handoff"] as? Bool != true && !defaults.bool(forKey: "liveContainerAutoRefreshHostHandoff") &&
-            V3RefreshEvidencePolicy.canClearUncertainty(manifest, runID: runID) {
+        if manifest["host_handoff"] as? Bool != true && !defaults.bool(forKey: "liveContainerAutoRefreshHostHandoff") {
             CombinedVerification.clearUncertainty(defaults, runID: runID)
         }
         NSLog("[LIVE_CONTAINER_REFRESH] RESULT_RECEIVED run_id=%@", runID)

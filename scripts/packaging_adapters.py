@@ -185,14 +185,14 @@ COMBINED_PACKAGING_RULES = (
 )
 
 
-# Reviewed owner 12e77fad6517288de544e766fb0e84594c2a1912 fixes both cleanup
-# commands. Bind this compatibility variant to the complete recipe bytes: an
+# Reviewed owner 013d8f974067d563aceeb57b0d04194f144c0b42 (J1zc/LiveContainer-Unified)
+# recipe. Bind this compatibility variant to the complete recipe bytes: an
 # unknown recipe must not silently select new anchors or remove only the body
 # of an upstream conditional. Historical rules and parity witnesses stay intact.
-CURRENT_OWNER_PACKAGING_SHA256 = 'de3b76fc8f19e6afd4e02d9c96872347fda092128a09bb8a9ca9140a87ada341'
+CURRENT_OWNER_PACKAGING_SHA256 = '4a83b9594c13e8f5d2de57433286f7381d4221961bbd4946c0699bcfbaed7e4f'
 CURRENT_OWNER_PACKAGING_RULES = configure_anchors(COMBINED_PACKAGING_RULES, {
-    'fresh-signing-cache': 'if [ -d .zsign_cache ]; then rm -r .zsign_cache; fi',
-    'signature-cleanup-root': 'find Payload -type d -name "_CodeSignature" -exec rm -r {} +',
+    'fresh-signing-cache': 'rm -r .zsign_cache',
+    'signature-cleanup-root': 'find payloadlc/Payload -type d -name "_CodeSignature" -exec rm -r {} +',
 })
 
 

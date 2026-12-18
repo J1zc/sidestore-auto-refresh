@@ -17,7 +17,7 @@ HERE = (_CIPath(__file__).resolve().parents[2]/'ci/qualification/native')
 # bound local LTS overlay can be verified without mutating resolver checkouts.
 # New repositories/owner paths require code review, not only a manifest edit.
 BASELINE_OWNERS = {
-    'LiveContainer': ('NRG-Wardog/LiveContainer', '8808211d340c6e9e2a6274c0eaa863d7ab09474f'),
+    'LiveContainer': ('J1zc/LiveContainer-Unified', '8808211d340c6e9e2a6274c0eaa863d7ab09474f'),
     'SideStore': ('NRG-Wardog/SideStore', '5afdedc3e50be60082ac1d405a456274920b8eab'),
     'AnisetteKit': ('NRG-Wardog/AnisetteKit', '3e670c2e1b72ff328d3a64353d8de2418df87e73'),
     'idevice': ('NRG-Wardog/idevice', '774f02a6d29777c85400f4ba7fa69c12b4227fb3'),

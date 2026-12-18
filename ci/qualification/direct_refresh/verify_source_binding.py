@@ -2,6 +2,7 @@
 """Bind native fixtures to exact composed production slices; never execute sources."""
 import argparse
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
 
@@ -36,6 +37,13 @@ def bind(sources,builder,fixtures=HERE):
       'wire_template':builder/'scripts/templates/v3_wire_contract.swift',
       'primitives':builder/'scripts/templates/v3_behavioral_primitives.swift'}
     texts={k:p.read_text() for k,p in paths.items()}
+    def load(name):
+        spec=importlib.util.spec_from_file_location(name,builder/f'scripts/{name}.py');mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod);return mod
+    if (builder/'scripts/patch_refresh_callback_admission.py').is_file():
+        admission=load('patch_refresh_callback_admission')
+        bridge=load('patch_refresh_result_bridge')
+        texts['host']=admission.install_host(texts['host'])
+        texts['xpc']=bridge.install_direct_host_objc(texts['xpc'])
     parts={'backend':block(texts['intent'],'enum V3RefreshIntentBackend {'),
            'ticket':block(texts['service'],'struct V3RefreshExecutionTicket:'),
            'gate':block(texts['service'],'struct V3RefreshExecutionGate {'),

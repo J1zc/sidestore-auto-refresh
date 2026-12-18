@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(((ROOT.parent/'native'))))
 from ci.build.verify_candidate_graph import load_candidate_graph, unique_pairs
-OWNERS={'LiveContainer':'NRG-Wardog/LiveContainer','SideStore':'NRG-Wardog/SideStore'}
+OWNERS={'LiveContainer':'J1zc/LiveContainer-Unified','SideStore':'NRG-Wardog/SideStore'}
 GRAPH=((ROOT.parents[1]/'build/candidate-graph.json'))
 def require(ok,message):
     if not ok:raise ValueError(message)

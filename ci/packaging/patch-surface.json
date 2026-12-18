@@ -83,9 +83,9 @@
     }
   ],
   "reviewed_owner_variant": {
-    "source_commit": "12e77fad6517288de544e766fb0e84594c2a1912",
+    "source_commit": "013d8f974067d563aceeb57b0d04194f144c0b42",
     "source_path": ".github/build_github.sh",
-    "source_sha256": "de3b76fc8f19e6afd4e02d9c96872347fda092128a09bb8a9ca9140a87ada341",
+    "source_sha256": "4a83b9594c13e8f5d2de57433286f7381d4221961bbd4946c0699bcfbaed7e4f",
     "rules": [
       {
         "name": "reviewed-converter",
@@ -122,7 +122,7 @@
         "owner": "NRG-Wardog/sidestore-auto-refresh",
         "rationale": "The isolated workspace has no historical signing cache.",
         "exact_occurrences": 1,
-        "anchor_sha256": "e687a18498653f7dae08534ccd11fe6512c5a748a797ee8b7894413b4112e7b2",
+        "anchor_sha256": "02ec74f3e34ca8f2858e71860915620c9ee7ae8e2d7f43893b6563d0189bc1f4",
         "replacement_sha256": "0887f8b0b477054ac1945261deca72183143442ba4cd2526e2a8e661547ea6ab",
         "upstream_lines": 1,
         "replacement_lines": 1
@@ -132,7 +132,7 @@
         "owner": "NRG-Wardog/sidestore-auto-refresh",
         "rationale": "Limit signature cleanup to the actual staged Payload tree.",
         "exact_occurrences": 1,
-        "anchor_sha256": "32c8debd6b2ef1dfb8c0df2e21631f6d562fff844ff172457c7fc728cc49f811",
+        "anchor_sha256": "e5044b4d38237a98ab15bedbbffc07a26dccf9256167596f0ff31977989df219",
         "replacement_sha256": "1e9b63763788c9b7730a3b2b6492315d43b9e1d9828964b67a241f346f1d6ff9",
         "upstream_lines": 1,
         "replacement_lines": 1
@@ -168,8 +168,8 @@
         "replacement_lines": 3
       }
     ],
-    "source_repository": "https://github.com/NRG-Wardog/LiveContainer",
-    "fixture": "tests/fixtures/upstream-packaging/12e77fad-build_github.sh.txt",
+    "source_repository": "https://github.com/J1zc/LiveContainer-Unified",
+    "fixture": "tests/fixtures/upstream-packaging/433dd73-build_github.sh.txt",
     "license": "AGPL-3.0; source retained unchanged as test data; native operations use inert tools in the test harness"
   }
 }

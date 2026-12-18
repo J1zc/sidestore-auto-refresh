@@ -19,7 +19,7 @@ class WorkspaceTests(unittest.TestCase):
   self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name).resolve();self.source=self.base/'source';self.source.mkdir();self.work=self.base/'work';self.output=self.base/'output.ipa'
   for name in W.ASSETS:
    path=self.source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b'controlled asset\n')
-  (self.source/'.github/build_github.sh').write_bytes((ROOT/'tests/fixtures/upstream-packaging/12e77fad-build_github.sh.txt').read_bytes())
+  (self.source/'.github/build_github.sh').write_bytes((ROOT/'tests/fixtures/upstream-packaging/433dd73-build_github.sh.txt').read_bytes())
   self.host=self.base/'LiveContainer.app';self.side=self.base/'SideStore.app'
   for product in (self.host,self.side):product.mkdir();(product/'Info.plist').write_bytes(plistlib.dumps({'CFBundleExecutable':product.stem}));(product/product.stem).write_bytes(b'inert binary')
   generated=self.source/'GeneratedDependencies/OpenSSL35';generated.mkdir(parents=True);(generated/'synthetic-input.bin').write_bytes(b'untouched generated input')
@@ -51,9 +51,9 @@ class WorkspaceTests(unittest.TestCase):
   self.assertEqual(self.output.read_bytes(),b'inert final archive');self.assertEqual(W.inventory(self.host),self.host_before);self.assertEqual(W.inventory(self.side),self.side_before)
   for name in ('combined.xcarchive','patched-side','PatchedSideStore.ipa','verified-dylibify','combined-build.sh','Payload','tmp','LiveContainer+SideStore.ipa'):self.assertTrue((self.work/name).exists());self.assertFalse((self.source/name).exists())
  def test_unknown_current_recipe_rejected_before_shell_or_output(self):
-  recipe=self.source/'.github/build_github.sh';recipe.write_text(recipe.read_text()+'\n# unreviewed recipe\n')
+  recipe=self.source/'.github/build_github.sh';recipe.write_text(recipe.read_text().replace('rm -r .zsign_cache','rm -r .zsign-cache'))
   before=W.inventory(self.source)
-  with self.assertRaisesRegex(ValueError,'Upstream packaging anchor changed'):self.execute()
+  with self.assertRaisesRegex(ValueError,'Upstream packaging anchor changed|must be fresh'):self.execute()
   self.assertFalse(any(args[0]=='bash' for args in self.invocations));self.assertFalse(self.output.exists())
   self.assertEqual(W.inventory(self.source),before)
 

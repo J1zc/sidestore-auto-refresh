@@ -10,7 +10,7 @@ from unittest import mock
 from ci.qualification.native import refresh_truth_receipt as C
 
 def fixture():
- graph={o:['NRG-Wardog/'+o.split('/')[-1],'a'*40] for o in C.INPUTS}
+ graph={o:[('J1zc/LiveContainer-Unified' if o=='LiveContainer' else 'NRG-Wardog/'+o.split('/')[-1]),'a'*40] for o in C.INPUTS}
  identity={'workflow_commit':'b'*40,'run_id':'100','run_attempt':'1'}
  source={'owners':{o:{'repository':g[0],'commit':g[1],'tree':'c'*40} for o,g in graph.items()},'source_sha256':{o+'/'+p:'d'*64 for o,paths in C.INPUTS.items() for p in paths}}
  parts={}
