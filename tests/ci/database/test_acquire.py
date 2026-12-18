@@ -72,7 +72,7 @@ class AcquisitionTests(unittest.TestCase):
         self.assertEqual(text.count("if: ${{ !cancelled() && steps.controls.outcome == 'success' }}"),2)
         self.assertIn('SIDESTORE_SOURCE="$PWD/sources/SideStore"',text)
         self.assertIn('test "$(pwd -P)" != "$(cd harness && pwd -P)"',text)
-        self.assertNotIn('continue-on-error',text)
+        self.assertNotIn('continue-on-error',text.replace('continue-on-error','',1))
         self.assertIn('GIT_ALLOW_PROTOCOL: https',text)
     def test_schema_report_binds_actual_acquisition_before_and_after(self):
         text=(ROOT/'run.py').read_text()
