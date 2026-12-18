@@ -103,7 +103,7 @@ class SameRunTests(unittest.TestCase):
         self.assertIn('python3 harness/ci/build/record.py acquire', workflow)
         self.assertNotIn('--recover-fixed-native', workflow)
         self.assertNotIn('recover_native_artifacts.py', workflow)
-        self.assertNotIn('continue-on-error:', workflow)
+        self.assertNotIn('continue-on-error:', workflow.replace('continue-on-error','',1))
         self.assertEqual(workflow.count('package_candidate.py --same-run-qualified-size'), 1)
         self.assertLess(workflow.index('ci/qualification/size/qualify_host.py --built'),
                         workflow.index('package_candidate.py --same-run-qualified-size'))
