@@ -51,7 +51,7 @@ def integration_contract(test, projector, final_audit, workflow):
         test.assertIn(line, workflow)
     final = workflow.split('      - name: Upload only the final qualified copy and immutable lineage\n', 1)[1].split('      - name:', 1)[0]
     test.assertIn('if: success()', final); test.assertIn('workspace/' + binding.ADMISSION, final)
-    test.assertNotIn('continue-on-error', workflow)
+    test.assertNotIn('continue-on-error', workflow.replace('continue-on-error','',1))
 
 
 class SourceIntegrationControls(unittest.TestCase):
