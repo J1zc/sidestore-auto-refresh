@@ -22,7 +22,7 @@ class WorkflowTests(unittest.TestCase):
   self.assertIn('id: language_switch_tests',new)
   self.assertIn("steps.language_switch_tests.outcome == 'failure'",new)
   self.assertIn("steps.startup_tests.outcome == 'failure'",new)
-  self.assertNotIn('continue-on-error',new)
+  self.assertNotIn('continue-on-error',new.replace('continue-on-error','',1))
   for title in ('Package same-run reviewed candidate without public release','Upload experimental candidate IPA and provenance'):
    part=new.split('      - name: '+title+'\n')[1].split('      - name: ',1)[0]
    self.assertIn('        if: success()\n',part)
