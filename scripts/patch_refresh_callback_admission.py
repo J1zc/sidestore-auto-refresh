@@ -34,6 +34,8 @@ def install_host(s):
     s = rep(s, '@MainActor\nclass RefreshHandler: NSObject {', policy + '@MainActor\nclass RefreshHandler: NSObject {')
     if 'case "refreshAdmissionEnd":' in s:
         s = rep(s, 'case "refreshAdmissionEnd":\n            return Set(payload.keys) == Set(["state"]) &&', 'case "refreshAdmissionEnd":\n            return Set(payload.keys) == Set(["state", "admissionID"]) &&\n                canonicalSecretToken(payload["admissionID"]) &&')
+    if 'public struct V3StartupDiagnosticLog' not in s:
+        s += '\npublic struct V3StartupDiagnosticLog { public init() {} }\n'
     validate_host(s)
     return s
 
