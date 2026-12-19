@@ -91,17 +91,17 @@ enum V3RefreshCallbackIdentityPolicy {
             return
         }
         guard let verification, verification.count <= 262144,
-              let payload = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],
-              let manifest = payload["liveContainerAutoRefreshVerification"] as? [String: Any],
+              let rawPayload = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],
+              let manifest = CombinedVerification.sanitized(rawPayload, runID: runID)["liveContainerAutoRefreshVerification"] as? [String: Any],
               manifest["run_id"] as? String == runID,
               let defaults = V3SharedAppGroup.sharedUserDefaults() else {
             finishRefreshContinuation(.failure(CombinedFailure(operation: "refresh", stage: .refreshVerification, code: .missingResult, id: runID)))
             return
         }
         defaults.set(manifest, forKey: "liveContainerAutoRefreshVerification")
-        if payload["liveContainerAutoRefreshHostHandoffRunID"] as? String == runID {
+        if rawPayload["liveContainerAutoRefreshHostHandoffRunID"] as? String == runID {
             for key in ["liveContainerAutoRefreshHostHandoff", "liveContainerAutoRefreshHostHandoffRunID", "liveContainerAutoRefreshHostHandoffStartedAt", "liveContainerAutoRefreshHostPreviousExpiration"] {
-                if let value = payload[key] { defaults.set(value, forKey: key) }
+                if let value = rawPayload[key] { defaults.set(value, forKey: key) }
             }
         }
         guard CombinedVerification.hasCompleteTerminalResults(manifest, runID: runID) else {
