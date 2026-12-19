@@ -131,7 +131,7 @@ enum V3RefreshCallbackIdentityPolicy {
  @MainActor static func main() async throws {
   let run = UUID().uuidString, old = UUID().uuidString, current = UUID().uuidString
   let h = Host(); let launch = h.launchID!
-  let data = try PropertyListSerialization.data(fromPropertyList:["liveContainerAutoRefreshVerification":["complete":true]],format:.binary,options:0)
+  let data = try PropertyListSerialization.data(fromPropertyList:["liveContainerAutoRefreshVerification":["complete":true,"run_id":run]],format:.binary,options:0)
   var resumes = 0
   let task = Task { @MainActor in
    do {
