@@ -37,7 +37,7 @@ class ContractTests(unittest.TestCase):
  def test_duplicate_json_rejected(self):
   with self.assertRaises(ValueError):json.loads('{"status":1,"status":2}',object_pairs_hook=contract.strict)
  def test_manifest_owner_and_immutable_pins(self):
-  self.assertEqual(contract.manifest()['repository'],'NRG-Wardog/LiveContainer')
+  self.assertEqual(contract.manifest()['repository'],'J1zc/LiveContainer-Unified')
   data=contract.manifest();data['commit']='main'
   with patch.object(contract,'read',return_value=data),self.assertRaises(ValueError):contract.manifest()
  def test_focused_source_matches_native_candidate_graph(self):

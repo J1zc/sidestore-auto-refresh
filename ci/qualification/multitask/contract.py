@@ -15,7 +15,7 @@ def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def manifest():
     data=read(HERE/'source.json')
     require(set(data)=={'schema','repository','commit','baseline_app_builder'},'Source manifest fields differ')
-    require(data['schema']=='multitask-launch-source-v1' and data['repository']=='NRG-Wardog/LiveContainer','Wrong source owner')
+    require(data['schema']=='multitask-launch-source-v1' and data['repository']=='J1zc/LiveContainer-Unified','Wrong source owner')
     for name in ('commit','baseline_app_builder'):require(type(data[name]) is str and re.fullmatch('[0-9a-f]{40}',data[name]),'Invalid immutable source identity')
     return data
 def command(args,*,cwd=None,timeout=120):
