@@ -36,6 +36,10 @@ def install_host(s):
         s = rep(s, 'case "refreshAdmissionEnd":\n            return Set(payload.keys) == Set(["state"]) &&', 'case "refreshAdmissionEnd":\n            return Set(payload.keys) == Set(["state", "admissionID"]) &&\n                canonicalSecretToken(payload["admissionID"]) &&')
     if 'public struct V3StartupDiagnosticLog' not in s:
         s += '\npublic struct V3StartupDiagnosticLog { public init() {} }\n'
+    if 'CombinedVerification.sanitized(rawPayload' not in s:
+        s=rep(s, 'let payload = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],\n              let manifest = payload["liveContainerAutoRefreshVerification"] as? [String: Any],\n              manifest["run_id"] as? String == runID,\n              let defaults = V3SharedAppGroup.sharedUserDefaults() else {', 'let rawPayload = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],\n              let manifest = CombinedVerification.sanitized(rawPayload, runID: runID)["liveContainerAutoRefreshVerification"] as? [String: Any],\n              manifest["run_id"] as? String == runID,\n              let defaults = V3SharedAppGroup.sharedUserDefaults() else {')
+        s=s.replace('if payload["liveContainerAutoRefreshHostHandoffRunID"]', 'if rawPayload["liveContainerAutoRefreshHostHandoffRunID"]')
+        s=s.replace('if let value = payload[key]', 'if let value = rawPayload[key]')
     validate_host(s)
     return s
 
