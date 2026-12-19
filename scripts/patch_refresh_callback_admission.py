@@ -39,7 +39,7 @@ def install_host(s):
     if 'CombinedVerification.sanitized(rawPayload' not in s:
         s=rep(s, 'let payload = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],\n              let manifest = payload["liveContainerAutoRefreshVerification"] as? [String: Any],\n              manifest["run_id"] as? String == runID,\n              let defaults = V3SharedAppGroup.sharedUserDefaults() else {', 'let rawPayload = try? PropertyListSerialization.propertyList(from: verification, format: nil) as? [String: Any],\n              let manifest = CombinedVerification.sanitized(rawPayload, runID: runID)["liveContainerAutoRefreshVerification"] as? [String: Any],\n              manifest["run_id"] as? String == runID,\n              let defaults = V3SharedAppGroup.sharedUserDefaults() else {')
         s=s.replace('if payload["liveContainerAutoRefreshHostHandoffRunID"]', 'if rawPayload["liveContainerAutoRefreshHostHandoffRunID"]')
-        s=s.replace('if let value = payload[key]', 'if let value = rawPayload[key]')
+        s=s.replace('if let value = payload[key] { defaults.set(value, forKey: key) }', 'if let value = rawPayload[key] { defaults.set(value, forKey: key) }')
     validate_host(s)
     return s
 
